@@ -1,0 +1,10 @@
+torch==2.13.0
+lightning==2.6.6
+pypots==1.5
+lightgbm==4.7
+scipy==1.15
+numpy
+pandas
+pyarrow
+matplotlib
+lasio

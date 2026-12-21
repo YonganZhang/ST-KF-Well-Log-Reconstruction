@@ -1,0 +1,16 @@
+{
+  "url": "https://www.kgs.ku.edu/PRS/Scans/Log_Summary/2022.zip",
+  "sha256": "251b2732ceb32be4845a13232000712b6fc7476cc0ff3e992ae061ab63809eea",
+  "files": 264,
+  "suite": [
+    "DEPT.FT",
+    "GR.GAPI",
+    "CNPOR.PU",
+    "DCAL.IN",
+    "RILD.OHM-M",
+    "RILM.OHM-M",
+    "RHOB.G/CC",
+    "DT.USEC/FT",
+    "RHOC.G/CC"
+  ]
+}
