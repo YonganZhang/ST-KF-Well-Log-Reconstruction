@@ -1,4 +1,4 @@
-"""R1 延迟补测：冻结 ST-KF（v6b_m14，推理期模块全开）与同权重关闭推理期模块（v6b）、Transformer 同一会话依次测量，
+"""延迟测试：冻结 ST-KF（v6b_m14，推理期模块全开）与同权重关闭推理期模块（v6b）、Transformer 同一会话依次测量，
 口径同 bench_cost.py（id_test 全部井 S2_20m 整井滑窗推理，预热 1 次后重复 3 次取中位数，按井平均）。
 输出 reports/eval/cost_table_r1.csv。用法: CUDA_VISIBLE_DEVICES=5 .venv/bin/python scripts/bench_cost_r1.py
 """

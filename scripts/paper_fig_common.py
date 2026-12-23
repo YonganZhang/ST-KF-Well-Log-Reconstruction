@@ -1,4 +1,4 @@
-"""返修稿论文图（Fig. 3/5/6/7）共用：Times New Roman 字体注册、IEEE 栏宽、配色与显示名、panel 字母、
+"""论文图（Fig. 3/5/6/7）共用：Times New Roman 字体注册、IEEE 栏宽、配色与显示名、panel 字母、
 双目录保存（paper_r1/figures 与 reports/figures，PDF + 600 dpi PNG），以及冻结 ST-KF 的逐点内部量提取。
 只读数据与冻结检查点，不训练、不改 src/rv2。"""
 from __future__ import annotations
@@ -37,10 +37,11 @@ def setup():
     for d in [os.path.expanduser("~/.local/share/fonts/msttcorefonts"), os.environ.get("MSTTCOREFONTS_DIR", "")]:
         for p in glob.glob(os.path.join(d, "Times*.TTF")) + glob.glob(os.path.join(d, "times*.ttf")):
             fm.fontManager.addfont(p)
-    assert any(f.name == "Times New Roman" for f in fm.fontManager.ttflist), "Times New Roman 未注册"
+    global FONT
+    FONT = "Times New Roman" if any(f.name == "Times New Roman" for f in fm.fontManager.ttflist) else "DejaVu Serif"
     plt.rcParams.update({
-        "font.family": "Times New Roman", "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman",
-        "mathtext.it": "Times New Roman:italic", "mathtext.bf": "Times New Roman:bold", "mathtext.sf": "Times New Roman",
+        "font.family": FONT, "mathtext.fontset": "custom", "mathtext.rm": FONT,
+        "mathtext.it": FONT + ":italic", "mathtext.bf": FONT + ":bold", "mathtext.sf": FONT,
         "axes.unicode_minus": False, "pdf.fonttype": 42, "ps.fonttype": 42,
         "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7, "font.size": 7,
         "lines.linewidth": 1.0, "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5,
@@ -59,7 +60,7 @@ def panel(ax, letter, dx=-0.0, dy=4):
 def check_fonts(fig):
     bad = set()
     for t in fig.findobj(matplotlib.text.Text):
-        if t.get_text() and t.get_fontname() != "Times New Roman":
+        if t.get_text() and t.get_fontname() != FONT:
             bad.add(t.get_fontname())
         if t.get_text() and t.get_fontsize() < 7 - 1e-6:
             raise AssertionError(f"字号 < 7 pt: {t.get_text()!r} {t.get_fontsize()}")

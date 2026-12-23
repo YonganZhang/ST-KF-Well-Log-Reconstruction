@@ -107,6 +107,8 @@ def evaluate_run(run: Path, ds, segidx, tm, vm) -> list[dict]:
 def linear_rows(ds, segidx, tm) -> list[dict]:
     rows = []
     for scen in masks.SCENARIOS:
+        if "_xn" in scen:  # Linear does not use predictors
+            continue
         for sid, gap in tm[scen].items():
             seg = segidx[sid]
             yt = true_y(ds, seg)

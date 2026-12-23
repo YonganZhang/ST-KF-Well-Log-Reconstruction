@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np, lightgbm as lgb
 
 D = Path(__file__).resolve().parent
-R = D.parents[1] / "recon-v2"
+R = D.parent
 sys.path.insert(0, str(R / "scripts"))
 from train_lgbm import stack, data
 

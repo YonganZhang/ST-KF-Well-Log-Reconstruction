@@ -19,11 +19,12 @@ meta = json.loads((run / "meta.json").read_text())
 scens = sys.argv[2:] or [s for s in masks.SCENARIOS if not (run / "preds" / f"{s}.npz").exists()]
 ds = data.load()
 model = build_model(meta["model"], in_ch=N_CH, **meta.get("kw", {}))
-ck = torch.load(run / "best.ckpt", map_location="cpu", weights_only=False)
+ck = torch.load(run / "best.ckpt", map_location="cpu", weights_only=True)
 res_ = model.load_state_dict({k[6:]: v for k, v in ck["state_dict"].items() if k.startswith("model.")}, strict=False)
 # 旧 v3 检查点早于 Hampel-ST 参数 head.kappa_raw；该参数在 st_mode="plain" 下不参与计算，只允许缺这一项
 assert not res_.unexpected_keys and set(res_.missing_keys) <= {"head.kappa_raw"}, res_
 model.cuda().eval()
+(run / "preds").mkdir(exist_ok=True)
 tm = masks.make_masks(ds)
 vm = masks.make_masks(ds, roles=("val",))
 segs = {s.seg_id: s for w in ds.segments for s in ds.segments[w]}

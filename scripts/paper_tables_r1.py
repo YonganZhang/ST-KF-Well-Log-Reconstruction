@@ -1,4 +1,4 @@
-"""R1 稿件表格（LaTeX 片段）：全部数字读自 reports/eval 下的冻结评测文件，不手抄。
+"""冻结表格（LaTeX 片段）：全部数字读自 reports/eval 下的冻结评测文件，不手抄。
 输出 paper_r1/tables/*.tex 与 paper_r1/tables/supp_*.tex。用法: .venv/bin/python scripts/paper_tables_r1.py
 """
 from pathlib import Path

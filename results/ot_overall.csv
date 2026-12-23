@@ -1,0 +1,55 @@
+scope,role,target,model,n_scenarios,R2,RMSE,MAE
+13 anchored scenarios (excl. whole-well),id_test,NPHI,BiGRU,13,0.8693336461086367,0.05447087140286168,0.0334910840965228
+13 anchored scenarios (excl. whole-well),id_test,NPHI,Linear,13,0.8146376610814224,0.06487736266480593,0.04059526302768637
+13 anchored scenarios (excl. whole-well),id_test,NPHI,SAITS,13,0.9007569686469384,0.04747144452723497,0.029818495965613073
+13 anchored scenarios (excl. whole-well),id_test,NPHI,STKF,13,0.9086474580238124,0.045545214827726846,0.029041612768175445
+13 anchored scenarios (excl. whole-well),id_test,NPHI,Transformer,13,0.891771553334571,0.04957390718156055,0.031062636618173
+13 anchored scenarios (excl. whole-well),id_test,PEF,BiGRU,13,0.5927862810434855,1.4075453277219436,0.8448166257525648
+13 anchored scenarios (excl. whole-well),id_test,PEF,Linear,13,0.4111098222508325,1.6926545944824503,0.9172688944661318
+13 anchored scenarios (excl. whole-well),id_test,PEF,SAITS,13,0.5797561035147314,1.4298875880796738,0.8375236426662988
+13 anchored scenarios (excl. whole-well),id_test,PEF,STKF,13,0.6066128864310623,1.3834429474435206,0.7926651633828762
+13 anchored scenarios (excl. whole-well),id_test,PEF,Transformer,13,0.5963591085982355,1.4013569358763347,0.8309346184197207
+13 anchored scenarios (excl. whole-well),official_hidden,NPHI,BiGRU,13,0.8965746272644161,0.03913668575607337,0.026812055579074165
+13 anchored scenarios (excl. whole-well),official_hidden,NPHI,Linear,13,0.766187797929647,0.0588442570405005,0.036521204517381736
+13 anchored scenarios (excl. whole-well),official_hidden,NPHI,SAITS,13,0.9227185456909626,0.03383047852960357,0.023690951466675294
+13 anchored scenarios (excl. whole-well),official_hidden,NPHI,STKF,13,0.9238034607673489,0.033592174766425544,0.02327909342889095
+13 anchored scenarios (excl. whole-well),official_hidden,NPHI,Transformer,13,0.9194332154591764,0.03454208220092314,0.024402753470231263
+13 anchored scenarios (excl. whole-well),official_hidden,PEF,BiGRU,13,0.6097744956327048,1.3827262048233542,0.811317187891174
+13 anchored scenarios (excl. whole-well),official_hidden,PEF,Linear,13,0.3253182289962072,1.8181422384238053,0.9344203359085798
+13 anchored scenarios (excl. whole-well),official_hidden,PEF,SAITS,13,0.6008871446105903,1.3983832924425883,0.799912116309202
+13 anchored scenarios (excl. whole-well),official_hidden,PEF,STKF,13,0.6476249039200653,1.3139564520920517,0.7481534016926566
+13 anchored scenarios (excl. whole-well),official_hidden,PEF,Transformer,13,0.6260652214097666,1.3535562169152424,0.7958209233657434
+13 anchored scenarios (excl. whole-well),spatial_blind,NPHI,BiGRU,13,0.9077602438242336,0.040592078130642945,0.02846422152690073
+13 anchored scenarios (excl. whole-well),spatial_blind,NPHI,Linear,13,0.7599673532711554,0.06548131157102603,0.04261333403810359
+13 anchored scenarios (excl. whole-well),spatial_blind,NPHI,SAITS,13,0.9150933185906376,0.03894512893848971,0.026767120927004347
+13 anchored scenarios (excl. whole-well),spatial_blind,NPHI,STKF,13,0.9180616185879984,0.0382583206762692,0.02670626937514335
+13 anchored scenarios (excl. whole-well),spatial_blind,NPHI,Transformer,13,0.9144019191405692,0.03910337353177713,0.02743408395674686
+13 anchored scenarios (excl. whole-well),spatial_blind,PEF,BiGRU,13,0.6831606044188492,1.020398119175554,0.6341304774211981
+13 anchored scenarios (excl. whole-well),spatial_blind,PEF,Linear,13,0.5478026319362967,1.2190291098914188,0.6371848565938958
+13 anchored scenarios (excl. whole-well),spatial_blind,PEF,SAITS,13,0.6738135514919824,1.0353400603688554,0.597046635604617
+13 anchored scenarios (excl. whole-well),spatial_blind,PEF,STKF,13,0.7102980427114649,0.9757212782604839,0.5517832055802696
+13 anchored scenarios (excl. whole-well),spatial_blind,PEF,Transformer,13,0.6945398931587118,1.001906769622093,0.6095717007743832
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,NPHI,BiGRU,14,0.7705928663311687,0.07114003552327623,0.04272901479057749
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,NPHI,SAITS,14,0.7938029401984378,0.06744532512326418,0.04033263148588653
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,NPHI,STKF,14,0.7949503311226243,0.06725741238320004,0.04007393696447621
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,NPHI,Transformer,14,0.7812951619680333,0.06946080522044445,0.041506266830835005
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,PEF,BiGRU,14,0.24740308184632887,1.9899390390684812,1.209765306802372
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,PEF,SAITS,14,0.19778778947469478,2.0544860108377,1.216498089170036
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,PEF,STKF,14,0.2637955357735675,1.9681481109475258,1.158738574432222
+"14 scenarios (incl. whole-well, excl. Linear)",id_test,PEF,Transformer,14,0.24771951538319525,1.989520654648162,1.1998258408932831
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,NPHI,BiGRU,14,0.8472751549983238,0.04800149074290596,0.03363838578162961
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,NPHI,SAITS,14,0.8656739431234375,0.04501735887047598,0.03110513149923414
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,NPHI,STKF,14,0.8644833958216496,0.045216415793744635,0.03134033860858647
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,NPHI,Transformer,14,0.8606329338332088,0.0458542883289814,0.03221723628496166
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,PEF,BiGRU,14,0.34451359758332734,1.8144602955026092,1.091464426770412
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,PEF,SAITS,14,0.32273484932814,1.844357008482123,1.0972422679224458
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,PEF,STKF,14,0.3497896134305558,1.8071432385120247,1.063547813499394
+"14 scenarios (incl. whole-well, excl. Linear)",official_hidden,PEF,Transformer,14,0.3453917793955693,1.8132444349775843,1.0903770440846978
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,NPHI,BiGRU,14,0.8642270849584204,0.049293006217378504,0.03452212609080973
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,NPHI,SAITS,14,0.8630337851740396,0.049509148937237325,0.03428392972248503
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,NPHI,STKF,14,0.8690991412709403,0.048400514890579484,0.03406107922773117
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,NPHI,Transformer,14,0.8666322633854489,0.04885444954624886,0.0344495394620409
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,PEF,BiGRU,14,0.3608388431561571,1.4453026637186748,0.9619217570148296
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,PEF,SAITS,14,0.31807072273701054,1.4928744462901269,0.9462545644694417
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,PEF,STKF,14,0.3502302980973484,1.4572475855046043,0.9369393882238056
+"14 scenarios (incl. whole-well, excl. Linear)",spatial_blind,PEF,Transformer,14,0.3252357125378872,1.4850109655689039,0.9826239652037823

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+/data/
+/runs/
+/reports/
+/paper_r1/
+third_continent_kansas/raw/
+third_continent_kansas/inputs/
+third_continent_kansas/pred/
+third_continent_kansas/source_lgb/
+*.tar.gz
+*.log
+downloads/

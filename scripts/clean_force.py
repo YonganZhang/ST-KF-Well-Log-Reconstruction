@@ -1,6 +1,5 @@
 """FORCE 2020 清洗 v2：规则固定、逐步计数、不改原始文件。
 
-v2 根据 DeepSeek 抽查（_reports/_foreign_aid/20261105T152707__deepseek__864026）修订：
   - Hampel 下限 0.1→0.3×全井 MAD，且只删 ≤2 点的孤立尖峰（连续 ≥3 点视为薄层/煤层，保留）
   - 平直段改为“容差+长度”，覆盖 ±0.001 抖动的死曲线；电阻率轨顶/轨底值保留并标记 RAIL，不置缺失
   - CALI：小于 max(5 in, BS−1.5 in) 或 ≥40 点恒值（卡臂）→ 缺失
@@ -8,7 +7,7 @@ v2 根据 DeepSeek 抽查（_reports/_foreign_aid/20261105T152707__deepseek__864
   - RHOB 井眼质量：RHOB_VALID = RHOB 有效且非坏井眼；BS 与 DRHO 都缺时标记 BADHOLE_UNKNOWN
   - 计数表区分“置缺失点数”与“剩余有效点数”
 
-用法: python recon-v2/scripts/clean_force.py
+用法: python scripts/clean_force.py
 输出:
   data/interim/force2020_clean.parquet
   reports/clean/force2020_step_counts.csv   (step, curve, n_set_nan, n_flagged, n_valid_after)

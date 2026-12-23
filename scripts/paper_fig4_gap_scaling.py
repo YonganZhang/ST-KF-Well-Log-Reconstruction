@@ -47,6 +47,7 @@ def main() -> None:
     assert (n == len(SCEN)).all(), n[n != len(SCEN)]
     out = d.sort_values(["target", "role", "method", "gap_m"])[
         ["role", "target", "method", "display", "scenario", "gap_m", "n_wells", "mean", "ci_lo", "ci_hi"]]
+    (ROOT / "paper_r1" / "figures").mkdir(parents=True, exist_ok=True)
     out.to_csv(ROOT / "paper_r1" / "figures" / "fig4_values.csv", index=False)
 
     fig, axes = plt.subplots(2, 3, figsize=(DOUBLE_COL_IN, 4.3), sharex=True)

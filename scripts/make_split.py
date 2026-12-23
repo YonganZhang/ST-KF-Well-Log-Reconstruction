@@ -7,7 +7,7 @@
   - Train/Val/ID-Test：剩余井按先验特征 KMeans 分层；在 N_TRIALS 个种子中选先验特征（输入分位数+主要地层组+垂深）
     max|SMD|（Train vs ID-Test 与 Train vs Val 取大）最小者
   - 选井全程不使用 RHOB/DTC 和任何模型结果；目标统计只在报告里展示
-用法: python recon-v2/scripts/make_split.py
+用法: python scripts/make_split.py
 """
 from __future__ import annotations
 

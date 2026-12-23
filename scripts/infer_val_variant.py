@@ -36,7 +36,7 @@ if data.TARGET_SET != "paper" and not (a.out.startswith("ot_") and a.src.startsw
 if a.out == a.src:
     sys.exit("输出运行名不能与源运行相同")
 if set(roles) & set(TEST) and not a.frozen:
-    sys.exit("拒绝：测试井推理需 --frozen 给出书面冻结依据")
+    sys.exit("拒绝：测试井推理需 --frozen 给出冻结配置标识")
 model = load_run_model(a.src, a.toggles).cuda()
 dev = torch.device("cuda")
 ds = data.load()

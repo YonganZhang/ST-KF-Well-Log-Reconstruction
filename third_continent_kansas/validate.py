@@ -1,4 +1,4 @@
-"""Cross-check one complete, fixed well per model with the original R1 forward pass."""
+"""Cross-check one complete, fixed well per model with the reference forward pass."""
 
 from infer import FAMS, SC, windows, norm, model, inputs, predict
 import torch

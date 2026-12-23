@@ -6,10 +6,12 @@ import numpy as np, pandas as pd
 from scan import header
 
 D = Path(__file__).resolve().parent
-R = D.parents[1] / "recon-v2"
+R = D.parent
+_previous_path = sys.path.copy()
 sys.path[:0] = [str(R / "scripts"), str(R / "src")]
 import eval_taranaki_zeroshot as tk
 from rv2 import data, masks, windows
+sys.path[:] = _previous_path  # Avoid shadowing the Kansas inference module.
 
 assert data.TARGET_SET == "paper"
 URL = "https://www.kgs.ku.edu/PRS/Scans/Log_Summary/2022.zip"

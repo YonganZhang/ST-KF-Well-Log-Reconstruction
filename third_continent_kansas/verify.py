@@ -8,6 +8,10 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial.distance import squareform
 from statsmodels.stats.multitest import multipletests
 
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("--tables-only", action="store_true", help="Check published statistics without local LAS or predictions")
+tables_only = parser.parse_args().tables_only
 D = Path(__file__).resolve().parent
 w = pd.read_csv(D / "linkage.csv", dtype={"well": str})
 assert (
@@ -26,7 +30,7 @@ print("Min spacing km, <3 km pairs, connected clusters", km.min(), (km < 3).sum(
 cl = dict(zip(w.well, cluster))
 for line in (D / "frozen.sha256").read_text().splitlines():
     h, f = line.split("  ")
-    assert hashlib.sha256((D.parents[1] / f).read_bytes()).hexdigest() == h
+    assert hashlib.sha256((D.parent / f).read_bytes()).hexdigest() == h
 print("Frozen hashes pass")
 q = pd.read_csv(D / "coverage.csv", dtype={"well": str}).query("n>0")
 r = pd.read_csv(D / "raw_scores.csv", dtype={"well": str})
@@ -46,33 +50,34 @@ for f, g in r.groupby("model"):
             ref[ix].itertuples(index=False, name=None)
         )
     assert set(g.seed) == ({0} if f == "Linear" else set(range(5)))
-assert len(list((D / "pred").glob("*.npz"))) == len(w) * (5 * (len(expected) - 1) + 1)
-for ww, g in r.groupby("well"):
-    with np.load(D / "inputs" / f"{ww}.npz") as vals:
-        u = {k: vals[k] for k in vals.files}
-    y = u["y"] * norm["y_std"] + norm["y_mean"]
-    assert np.array_equal(u["S7_whole"], u["y_eval"].any(1))
-    for (f, i), group in g.groupby(["model", "seed"]):
-        with np.load(D / "pred" / f"{f}_{i}_{ww}.npz") as arr:
-            for v in group.itertuples():
-                j = ["RHOB", "DTC"].index(v.target)
-                m = u[v.scenario] & u["y_eval"][:, j]
-                obs = ~u[v.scenario] & u["y_eval"][:, j]
-                pred = arr[v.scenario + "_" + v.target]
-                assert len(pred) == m.sum()
-                assert np.isfinite(pred).all()
-                if f == "Linear":
-                    est = np.interp(np.where(m)[0], np.where(obs)[0], y[obs, j])
-                    np.testing.assert_allclose(pred, est, atol=1e-5, rtol=1e-6)
-                e = pred - y[m, j]
-                np.testing.assert_allclose(
-                    [np.mean(e**2) ** 0.5, np.abs(e).mean(), np.sum(e**2)],
-                    [v.rmse, v.mae, v.sse],
-                    rtol=1e-10,
-                    atol=1e-12,
-                )
-print("validated", len(r), "models × seeds × nonempty well/scenario/target rows")
-print("squared/absolute errors, Linear from physical anchors and shared masks pass")
+if not tables_only:
+    assert len(list((D / "pred").glob("*.npz"))) == len(w) * (5 * (len(expected) - 1) + 1)
+    for ww, g in r.groupby("well"):
+        with np.load(D / "inputs" / f"{ww}.npz") as vals:
+            u = {k: vals[k] for k in vals.files}
+        y = u["y"] * norm["y_std"] + norm["y_mean"]
+        assert np.array_equal(u["S7_whole"], u["y_eval"].any(1))
+        for (f, i), group in g.groupby(["model", "seed"]):
+            with np.load(D / "pred" / f"{f}_{i}_{ww}.npz") as arr:
+                for v in group.itertuples():
+                    j = ["RHOB", "DTC"].index(v.target)
+                    m = u[v.scenario] & u["y_eval"][:, j]
+                    obs = ~u[v.scenario] & u["y_eval"][:, j]
+                    pred = arr[v.scenario + "_" + v.target]
+                    assert len(pred) == m.sum()
+                    assert np.isfinite(pred).all()
+                    if f == "Linear":
+                        est = np.interp(np.where(m)[0], np.where(obs)[0], y[obs, j])
+                        np.testing.assert_allclose(pred, est, atol=1e-5, rtol=1e-6)
+                    e = pred - y[m, j]
+                    np.testing.assert_allclose(
+                        [np.mean(e**2) ** 0.5, np.abs(e).mean(), np.sum(e**2)],
+                        [v.rmse, v.mae, v.sse],
+                        rtol=1e-10,
+                        atol=1e-12,
+                    )
+    print("validated", len(r), "models × seeds × nonempty well/scenario/target rows")
+    print("squared/absolute errors, Linear from physical anchors and shared masks pass")
 wr = (
     r.groupby(["scenario", "target", "model", "well"])
     .rmse.agg(lambda x: np.linalg.norm(x) / np.sqrt(len(x)))
@@ -94,12 +99,21 @@ for (sc, tg), b in wr.groupby(level=[0, 1]):
         effects.append(
             dict(scenario=sc, target=tg, vs=f, clusters=len(c), delta=c.STKF.mean() - c[f].mean(), p_holm=ph)
         )
-pd.DataFrame(effects).to_csv(D / "spatial_sensitivity.csv", index=False)
+if tables_only:
+    pd.testing.assert_frame_equal(pd.DataFrame(effects), pd.read_csv(D / "spatial_sensitivity.csv"), atol=1e-12, rtol=1e-10)
+    pooled = r.groupby(["scenario", "target", "model", "well"])[["sy", "sy2", "n", "sse"]].mean().groupby(level=[0,1,2]).sum()
+    r2 = 1 - pooled.sse / (pooled.sy2 - pooled.sy**2 / pooled.n)
+    np.testing.assert_allclose(r2, a.set_index(["scenario","target","model"]).loc[r2.index, "r2_pooled"], atol=1e-12)
+else:
+    pd.DataFrame(effects).to_csv(D / "spatial_sensitivity.csv", index=False)
 print("paired inference and ranking inputs verified", len(a), len(z))
 assert "LightGBM" in expected
 assert len(z) == 46 and len(a) == 54 and len(r) == 16174
 assert z.groupby(["scenario", "target"]).size().eq([6, 6, 6, 6, 6, 6, 5, 5]).all()
 assert z[z.vs == "LightGBM"].shape[0] == 8
+if tables_only:
+    print("Published Kansas tables verified (no per-depth inputs or predictions read)")
+    raise SystemExit(0)
 old = D / "pre_lgb"
 if (old / "raw_scores.csv").exists():
     original = pd.read_csv(old / "raw_scores.csv", dtype={"well": str})

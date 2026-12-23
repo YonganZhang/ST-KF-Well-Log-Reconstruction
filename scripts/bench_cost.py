@@ -27,7 +27,7 @@ FAM = {"STKF (v6b)": "v6b", "Transformer": "v3_transformer", "SAITS": "v3_saits"
 def load(run):
     meta = json.loads((ROOT / "runs" / run / "meta.json").read_text())
     model = build_model(meta["model"], in_ch=N_CH, **meta.get("kw", {}))
-    ck = torch.load(ROOT / "runs" / run / "best.ckpt", map_location="cpu", weights_only=False)
+    ck = torch.load(ROOT / "runs" / run / "best.ckpt", map_location="cpu", weights_only=True)
     model.load_state_dict({k[6:]: v for k, v in ck["state_dict"].items() if k.startswith("model.")}, strict=True)
     return model.cuda().eval(), meta
 

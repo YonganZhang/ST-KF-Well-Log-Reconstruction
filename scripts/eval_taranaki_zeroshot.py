@@ -158,19 +158,12 @@ def load_model(run):
 
 
 class LGBMModel:
-    """LightGBM 逐点跨曲线基线：runs/lgbm_s* 未保存模型文件，按 train_lgbm.py 同一配置与种子在 FORCE 训练井上重训。"""
+    """Use the ten archived FORCE boosters without refitting on either basin."""
 
     def __init__(self, fds, seed):
         import lightgbm as lgb
-        from train_lgbm import stack
-        self.models = []
-        for t in range(2):
-            Xtr, ytr = stack(fds, "train", t)
-            Xva, yva = stack(fds, "val", t)
-            m = lgb.LGBMRegressor(n_estimators=3000, learning_rate=0.03, num_leaves=63, subsample=0.8, subsample_freq=1,
-                                  colsample_bytree=0.9, random_state=seed, n_jobs=16, verbose=-1)
-            m.fit(Xtr, ytr, eval_set=[(Xva, yva)], callbacks=[lgb.early_stopping(100, verbose=False)])
-            self.models.append(m)
+        folder = ROOT / "third_continent_kansas" / "source_lgb"
+        self.models = [lgb.Booster(model_file=str(folder / f"{t}_s{seed}.txt")) for t in TARGETS]
 
     def predict(self, seg):
         return np.stack([m.predict(seg.x) for m in self.models], 1)
@@ -186,6 +179,7 @@ def main():
     ap.add_argument("--tag", default="smoke")
     a = ap.parse_args()
     t0 = time.time()
+    E.mkdir(parents=True, exist_ok=True)
     fds = data.load()
     df, counts, bad_units = clean(load_raw())
     counts.to_csv(E / "taranaki_clean_counts.csv", index=False)

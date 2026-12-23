@@ -1,0 +1,7 @@
+role,target,n_wells_in_set,n_wells_evaluable,n_eval_points
+id_test,NPHI,18,18,136464
+id_test,PEF,18,14,132788
+spatial_blind,NPHI,10,10,112515
+spatial_blind,PEF,10,8,78815
+official_hidden,NPHI,10,10,94380
+official_hidden,PEF,10,9,96438

@@ -6,7 +6,7 @@ import os, sys, json, functools, time, multiprocessing as mp
 import torch, numpy as np, pandas as pd
 
 D = Path(__file__).resolve().parent
-R = D.parents[1] / "recon-v2"
+R = D.parent
 sys.path[:0] = [str(R / "src")]
 from rv2 import windows, runio, data
 

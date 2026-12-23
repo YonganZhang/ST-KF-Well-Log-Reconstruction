@@ -1,4 +1,4 @@
-"""Compile only complete KGS cohorts. Primary aggregation matches the R1 Taranaki implementation."""
+"""Compile only complete KGS cohorts. Primary aggregation matches the Taranaki implementation."""
 
 from infer import D, FAMS, SC, data, inputs, norm
 import numpy as np

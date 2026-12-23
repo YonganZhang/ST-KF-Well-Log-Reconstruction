@@ -1,10 +1,10 @@
 """原始开源测井数据的统计审计（只读原始文件，不做任何修改）。
 
 用法:
-    python recon-v2/scripts/audit_raw.py --dataset force2020
-    python recon-v2/scripts/audit_raw.py --dataset taranaki
+    python scripts/audit_raw.py --dataset force2020
+    python scripts/audit_raw.py --dataset taranaki
 
-输出到 recon-v2/reports/audit/<dataset>/:
+输出到 reports/audit/<dataset>/:
     curve_summary.csv      每条曲线全局统计（缺失率、±inf、超物理范围比例、疑似单位异常井数）
     top_values.csv         每条曲线出现次数最多的前 100 个数值（找占位符）
     well_curve_stats.csv   每口井×每条曲线：覆盖率、分位数、众数占比、平直段、尖峰、超范围

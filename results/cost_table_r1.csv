@@ -1,0 +1,4 @@
+model,params,infer_ms_per_well,infer_us_per_sample,gpu
+"ST-KF (frozen, inference-time modules on)",597793,22.43585056728787,1.8630043235081337,NVIDIA GeForce RTX 5080
+ST-KF w/o inference-time modules,597793,20.04033989376492,1.6640884531960851,NVIDIA GeForce RTX 5080
+Transformer,597250,5.984293089972602,0.49691737187865,NVIDIA GeForce RTX 5080

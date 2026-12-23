@@ -5,11 +5,22 @@ from pathlib import Path
 import numpy as np, lightgbm as lgb
 
 D = Path(__file__).resolve().parent
-R = D.parents[1] / "recon-v2"
+R = D.parent
 sys.path.insert(0, str(R / "src"))
 from rv2 import data
 
 out = D / "source_lgb"
+if "--packaged" in sys.argv:
+    checks = json.loads((out / "verification.json").read_text())
+    assert len(checks) == 5
+    for seed, row in enumerate(checks):
+        assert row["seed"] == seed
+        for j, target in enumerate(data.TARGETS):
+            f = out / f"{target}_s{seed}.txt"
+            assert hashlib.sha256(f.read_bytes()).hexdigest() == row["booster_sha256"][j]
+            assert lgb.Booster(model_file=str(f)).num_trees() == row["original"][j]
+    print("All ten archived LightGBM booster hashes and tree counts verified")
+    raise SystemExit(0)
 ds = data.load()
 assert data.TARGET_SET == "paper"
 segs = {s.seg_id: s for ss in ds.segments.values() for s in ss}

@@ -1,13 +1,13 @@
-import os
 """Fig. 2：数据来源与井划分。a FORCE 2020 井位按划分着色；b Taranaki 零样本井位（可用/排除）；
 c FORCE 地层组深度范围（中位顶底 + 四分位）与岩性占比；d 一个验证段上由 make_masks 生成的真实缺失场景区间。
 
 只读 data/interim/force2020_clean.parquet、splits/、data/raw/taranaki 与 reports/eval/taranaki_wells.csv。
 输出 paper_r1/figures/ 与 reports/figures/ 下 fig2_basin_map_and_protocols.{pdf,png}。
-a/b 底图：Natural Earth 10m land / coastline / admin-0（缓存于 ~/.cache/naturalearth，脚本外下载，只读）。
+a/b 底图：Natural Earth 10m land / coastline / admin-0（缓存于 data/naturalearth，脚本外下载，只读）。
 FORCE X/Y 按 ED50 / UTM 31N（EPSG:23031）转 WGS84 经纬度（31N 下全部井落在海上；32N 下 110 口落在陆上）。
 """
 from __future__ import annotations
+import os
 
 import json
 

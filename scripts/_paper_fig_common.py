@@ -12,10 +12,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-_SK = Path.home() / ".ai-shared" / "skills" / "share-sci-plot"
-sys.path.insert(0, str(_SK / "references"))
-import figure_standards as fs  # noqa: E402  (references 版含 normalize_fonts / assert_no_caption_text)
-
 for p in sorted((Path.home() / ".local/share/fonts/msttcorefonts").glob("Times*.TTF")):
     fm.fontManager.addfont(str(p))
 plt.rcParams.update({
@@ -41,8 +37,6 @@ def panel_label(ax, s: str, dx: float = -0.02, dy: float = 1.02) -> None:
 
 
 def save(fig, stem: str) -> None:
-    fs.assert_no_caption_text(fig)
-    fs.normalize_fonts(fig)
     for t in fig.findobj(matplotlib.text.Text):
         t.set_fontfamily("Times New Roman")
     for d in OUT_DIRS:
